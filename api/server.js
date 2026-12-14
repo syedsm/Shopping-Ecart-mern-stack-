@@ -19,10 +19,7 @@ app.use(cors({
     credentials: true
 }));
 
-mongoose.connect(`${process.env.DB_URL}/${process.env.DB_NAME}`, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-}).then(() => {
+mongoose.connect(`${process.env.DB_URL}/${process.env.DB_NAME}`).then(() => {
     console.log('Connected to MongoDB Atlas');
 }).catch((err) => {
     console.error('Error connecting to MongoDB Atlas', err);
